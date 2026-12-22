@@ -1,0 +1,53 @@
+name: Check the index
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly: a listed commit could disappear, or a new MCMS could refuse a package.
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Tests of the scripts
+        run: python -m unittest discover -s tests -v
+      - name: Index structure
+        run: python scripts/check_index.py --offline
+      - name: Every release (downloads the pinned commits)
+        run: python scripts/check_index.py
+
+  packages:
+    # MCMS's own checks, and the previews for reviewers to look at.
+    needs: index
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install MCMS and Playwright
+        run: |
+          python -m pip install "${{ vars.MCMS_REQUIREMENT || 'django-mcms>=0.4.0' }}" playwright
+          python -m playwright install --with-deps chromium
+      - name: Every release with MCMS
+        run: python scripts/check_packages.py
+      - name: Build the previews
+        run: |
+          python scripts/build_previews.py --output _site
+          python scripts/screenshot_previews.py --output _site
+      - name: Upload the previews (download from the run's summary)
+        uses: actions/upload-artifact@v4
+        with:
+          name: previews
+          path: _site
+          retention-days: 14

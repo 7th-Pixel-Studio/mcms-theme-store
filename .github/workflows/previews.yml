@@ -1,0 +1,54 @@
+name: Publish the previews
+
+# Builds every release's preview and screenshots with the newest MCMS and
+# publishes them on GitHub Pages, where MCMS sites read them
+# (MCMS_THEME_STORE_PREVIEWS_URL). Settings › Pages › Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.json", "scripts/**", ".github/workflows/previews.yml"]
+  schedule:
+    # Weekly: new MCMS releases render the same themes a little differently.
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install MCMS and Playwright
+        run: |
+          python -m pip install "${{ vars.MCMS_REQUIREMENT || 'django-mcms>=0.4.0' }}" playwright
+          python -m playwright install --with-deps chromium
+      - name: Build the previews
+        run: python scripts/build_previews.py --output _site
+      - name: Take the screenshots
+        run: python scripts/screenshot_previews.py --output _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

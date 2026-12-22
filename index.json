@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "themes": [
+    {
+      "identifier": "business",
+      "name": "Business",
+      "description": "Clear and trustworthy: navy text, blue accent, crisp cards. A consultancy: services, case studies, team and contact.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/business",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "business",
+          "requires_mcms": ">=0.4.0",
+          "plugins": ["testimonials", "tabs"],
+          "sha256": "59d39d3d1bf2b13bb022f81b5c4ac96fccc7423c922d4f7aea931800e276ca64"
+        }
+      ]
+    },
+    {
+      "identifier": "community",
+      "name": "Community",
+      "description": "Warm and welcoming: green accent, round buttons, larger text. An association: events with a countdown, volunteering, photos.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/community",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "community",
+          "requires_mcms": ">=0.4.0",
+          "plugins": ["countdown", "gallery"],
+          "sha256": "8989e93490cdbb77d863ef13a796316f79c4bbccbd08183ca7c3911888ff8d7c"
+        }
+      ]
+    },
+    {
+      "identifier": "editorial",
+      "name": "Editorial",
+      "description": "For reading: serif type, warm paper, generous measure. A magazine or blog: a featured story, a reading layout, topics.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/editorial",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "editorial",
+          "requires_mcms": ">=0.4.0",
+          "plugins": ["share"],
+          "sha256": "d65f18ae0ade4e0b39d3e91c52d28f1213fbc3ed36f4dc656b10c8563ee3b4b0"
+        }
+      ]
+    },
+    {
+      "identifier": "minimal",
+      "name": "Minimal",
+      "description": "Black on white, system fonts, no shadows, nothing extra. A personal site: notes, projects, and little else.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/minimal",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "minimal",
+          "requires_mcms": ">=0.4.0",
+          "sha256": "d832980a89d9d3f2d70e0dffd167a876aa0da0619db1148a2f8303580f001be2"
+        }
+      ]
+    },
+    {
+      "identifier": "portfolio",
+      "name": "Portfolio",
+      "description": "Dark and bold: large headings, square corners, bright accent. A studio: big project pictures, case studies, a lightbox gallery.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/portfolio",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "portfolio",
+          "requires_mcms": ">=0.4.0",
+          "plugins": ["gallery"],
+          "sha256": "b9fe1579379702be559a5247c1f0b2d71e399cd23c6dabdc9b4ce104c62dce7a"
+        }
+      ]
+    },
+    {
+      "identifier": "product",
+      "name": "Product",
+      "description": "Friendly software: violet accent, rounded corners, soft depth. A software product: features, pricing, changelog.",
+      "author": "7th Pixel Studio",
+      "homepage": "https://github.com/7th-Pixel-Studio/mcms-themes/tree/main/product",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "repository": "7th-Pixel-Studio/mcms-themes",
+          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "path": "product",
+          "requires_mcms": ">=0.4.0",
+          "plugins": ["pricing", "tabs", "testimonials"],
+          "sha256": "535b9358d5edde6fa31a57911fdbcabb60ab3a3c09377ce8328b96a4e1b16e97"
+        }
+      ]
+    }
+  ]
+}

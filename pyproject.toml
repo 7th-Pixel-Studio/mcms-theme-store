@@ -1,0 +1,7 @@
+# Tool settings for the store's scripts (this repository is not a package).
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
