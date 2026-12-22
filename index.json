@@ -11,11 +11,11 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "business",
           "requires_mcms": ">=0.4.0",
           "plugins": ["testimonials", "tabs"],
-          "sha256": "59d39d3d1bf2b13bb022f81b5c4ac96fccc7423c922d4f7aea931800e276ca64"
+          "sha256": "258f27523e073aed4f20eaeea7226115eaa6ded19f2a4fa532299b1fe697761e"
         }
       ]
     },
@@ -29,11 +29,11 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "community",
           "requires_mcms": ">=0.4.0",
           "plugins": ["countdown", "gallery"],
-          "sha256": "8989e93490cdbb77d863ef13a796316f79c4bbccbd08183ca7c3911888ff8d7c"
+          "sha256": "c876086237a3023b03b3f841937518363f9314e7f61bc8495f3c868ff26d3fff"
         }
       ]
     },
@@ -47,7 +47,7 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "editorial",
           "requires_mcms": ">=0.4.0",
           "plugins": ["share"],
@@ -65,7 +65,7 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "minimal",
           "requires_mcms": ">=0.4.0",
           "sha256": "d832980a89d9d3f2d70e0dffd167a876aa0da0619db1148a2f8303580f001be2"
@@ -82,11 +82,11 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "portfolio",
           "requires_mcms": ">=0.4.0",
           "plugins": ["gallery"],
-          "sha256": "b9fe1579379702be559a5247c1f0b2d71e399cd23c6dabdc9b4ce104c62dce7a"
+          "sha256": "4fee8ebb5daf442f1517d04b3d9666aabac418e308cfacb576dcc45edf824967"
         }
       ]
     },
@@ -100,7 +100,7 @@
         {
           "version": "1.0.0",
           "repository": "7th-Pixel-Studio/mcms-themes",
-          "commit": "0a31f199e7a5581e5d85a6b933efaa7b41d6eb6a",
+          "commit": "82c0fa2a56946da9183440c34946516b12439e40",
           "path": "product",
           "requires_mcms": ">=0.4.0",
           "plugins": ["pricing", "tabs", "testimonials"],
