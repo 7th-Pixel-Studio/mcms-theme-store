@@ -22,7 +22,12 @@ pages are written as static files::
 Links between starter pages point at the other files; other site links are
 disabled. MCMS shows ``previews/<identifier>/<version>/index.html`` in its
 preview before installing, and the screenshots (``screenshot_previews.py``)
-are taken from it. Releases that fail to build are reported and left out.
+are taken from it.
+
+A release that fails to build is reported and left out. The script then
+exits with an error, unless ``--allow-failures`` (the publishing workflow):
+the other themes' previews are still published, and the failures are
+listed in ``previews/failures.json`` and as warnings on the workflow run.
 """
 
 from __future__ import annotations
@@ -30,6 +35,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import posixpath
 import re
 import shutil
@@ -274,9 +280,13 @@ def main(argv: list[str] | None = None) -> int:
         "--package", action="append", metavar="DIR", help="Build a local package folder instead of the index."
     )
     parser.add_argument("--index", default=str(ROOT / "index.json"))
+    parser.add_argument(
+        "--allow-failures",
+        action="store_true",
+        help="Exit without an error when some releases fail (the others are written).",
+    )
     options = parser.parse_args(argv)
     setup(migrate=True)
-    from mcms.themestore.exceptions import ThemeStoreError
     from mcms.themestore.package import check_package, read_folder, read_zip
 
     root = Path(options.output)
@@ -298,19 +308,22 @@ def main(argv: list[str] | None = None) -> int:
             )
 
     built: list[Built] = []
-    failures = 0
+    failures: list[dict[str, str]] = []
     for name, read in sources:
         try:
             item = build_release(check_package(read()), root, assets)
-        except (Problem, ThemeStoreError) as error:
-            failures += 1
+        except Exception as error:  # one theme never stops the others
+            failures.append({"release": name, "error": str(error)})
             print(f"error: {name}: {error}", file=sys.stderr)
+            if os.environ.get("GITHUB_ACTIONS"):
+                print(f"::warning title=Preview not built::{name}: {error}")
             continue
         built.append(item)
         print(f"{item.identifier} {item.version}: {len(item.pages)} page(s)")
     write_index(root, built, "https://github.com/7th-Pixel-Studio/mcms-theme-store")
-    print(f"{len(built)} preview(s) in {root}; {len(assets.done)} asset(s)")
-    return 1 if failures else 0
+    (root / "previews" / "failures.json").write_text(json.dumps(failures, indent=2) + "\n")
+    print(f"{len(built)} preview(s) in {root}; {len(assets.done)} asset(s); {len(failures)} failed")
+    return 1 if failures and not options.allow_failures else 0
 
 
 if __name__ == "__main__":

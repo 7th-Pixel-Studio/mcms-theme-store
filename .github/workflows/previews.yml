@@ -34,10 +34,12 @@ jobs:
         run: |
           python -m pip install "${{ vars.MCMS_REQUIREMENT || 'django-mcms>=0.4.0' }}" playwright
           python -m playwright install --with-deps chromium
+      # A theme that fails is reported as a warning on the run; the others
+      # are still published (see previews/failures.json on the site).
       - name: Build the previews
-        run: python scripts/build_previews.py --output _site
+        run: python scripts/build_previews.py --output _site --allow-failures
       - name: Take the screenshots
-        run: python scripts/screenshot_previews.py --output _site
+        run: python scripts/screenshot_previews.py --output _site --allow-failures
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

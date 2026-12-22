@@ -36,6 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--output", default="_site", help="The folder build_previews.py wrote.")
     parser.add_argument("--browser", help="A Chrome or Chromium executable (default: Playwright's).")
+    parser.add_argument(
+        "--allow-failures",
+        action="store_true",
+        help="Exit without an error when some screenshots fail (the others are kept).",
+    )
     options = parser.parse_args(argv)
     root = Path(options.output).resolve()
     listed = json.loads((root / "previews" / "manifest.json").read_text("utf-8"))
@@ -64,7 +69,11 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     errors: list[str] = []
                     page.on("pageerror", lambda error: errors.append(str(error)))  # noqa: B023 (used before the next page)
-                    response = page.goto(f"{base}/{folder}/index.html", wait_until="networkidle")
+                    try:
+                        response = page.goto(f"{base}/{folder}/index.html", wait_until="networkidle")
+                    except Exception as error:  # a page that never settles
+                        print(f"error: {folder}: {error}", file=sys.stderr)
+                        response = None
                     if response is None or not response.ok:
                         failures += 1
                         print(f"error: {folder}: could not open index.html", file=sys.stderr)
@@ -80,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
             browser.close()
     finally:
         server.shutdown()
-    return 1 if failures else 0
+    return 1 if failures and not options.allow_failures else 0
 
 
 if __name__ == "__main__":
